@@ -901,23 +901,15 @@ var YOUR_EMAIL    = "you@youremail.com";
     sendBtn.disabled=true;
     setStatus("Sending…","busy");
 
+    // Canonical Web3Forms payload: one message field. This is the
+    // shape their API expects and reliably accepts.
     var payload={
       access_key:WEB3FORMS_KEY,
       subject:subject,
-      from_name:biz||"SEO Questionnaire"
+      from_name:biz||"SEO Questionnaire",
+      message:body
     };
     if(replyto){ payload.email=replyto; payload.replyto=replyto; }
-
-    // Add each answered question as its own labeled line so the
-    // email arrives as a clean, scannable list. Numbered prefix keeps
-    // them in order and avoids any key collisions.
-    var fields=collectFields();
-    fields.forEach(function(f,i){
-      var n=(i+1)<10?("0"+(i+1)):(""+(i+1));
-      payload[n+". "+f.label]=f.value;
-    });
-    // Full plain-text copy at the end, in case you want to paste it elsewhere.
-    payload["— Full text copy —"]=body;
 
     fetch("https://api.web3forms.com/submit",{
       method:"POST",
@@ -931,7 +923,9 @@ var YOUR_EMAIL    = "you@youremail.com";
         try{ localStorage.removeItem(STORE_KEY); }catch(e){}
       } else {
         sendBtn.disabled=false;
-        setStatus("Couldn't send automatically. Please use \u201CCopy\u201D or \u201CDownload\u201D and email it to us — sorry about that.","err");
+        try{ console.log("Web3Forms response:",res); }catch(e){}
+        var why=(res && res.message)?(" ("+res.message+")"):"";
+        setStatus("Couldn't send automatically"+why+". Please use \u201CCopy\u201D or \u201CDownload\u201D and email it to us instead.","err");
       }
     }).catch(function(){
       sendBtn.disabled=false;
