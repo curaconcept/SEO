@@ -234,6 +234,12 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .review p.rl{color:var(--ink-soft);margin:0 0 20px;font-size:.97rem}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .actions .btn{flex:1 1 200px;justify-content:center}
+.actions .btn[disabled]{opacity:.6;cursor:default;transform:none}
+.sendstatus{margin:0 0 16px;font-size:.92rem;font-weight:600;min-height:1.2em;display:none}
+.sendstatus.show{display:block}
+.sendstatus.ok{color:var(--serp-url)}
+.sendstatus.err{color:#C13A33}
+.sendstatus.busy{color:var(--ink-soft)}
 .summary{
   background:#0F1222;color:#D7DAEA;border-radius:12px;padding:20px 20px;
   font-family:"Space Mono",monospace;font-size:.8rem;line-height:1.7;
@@ -691,10 +697,11 @@ footer.foot{padding:8px 0 60px;text-align:center;color:var(--ink-faint);font-siz
       <h2>Almost done — here are your answers</h2>
       <p class="rl">Send them to me using any option below. Nothing leaves this page until you choose one.</p>
       <div class="actions">
-        <button class="btn btn-primary" id="emailBtn">Email these to me <span class="arr">→</span></button>
+        <button class="btn btn-primary" id="sendBtn">Send to Cura Concepts <span class="arr">→</span></button>
         <button class="btn btn-ghost" id="copyBtn">Copy to clipboard</button>
         <button class="btn btn-ghost" id="downloadBtn">Download as file</button>
       </div>
+      <p class="sendstatus" id="sendStatus"></p>
       <div class="summary" id="summaryBox"></div>
       <button class="backlink" id="backBtn">← Go back and edit my answers</button>
     </div>
@@ -707,10 +714,19 @@ footer.foot{padding:8px 0 60px;text-align:center;color:var(--ink-faint);font-siz
 
 <script>
 /* ============================================================
-   CONFIG — change this one line to your own email address.
-   This is where "Email these to me" will send the answers.
+   DELIVERY IS CONFIGURED.
+   Answers are emailed to the address registered with the
+   Web3Forms access key below (free, 250 submissions/month).
+
+   To change the destination address: create a new key at
+   https://web3forms.com with the email you want, and replace
+   the WEB3FORMS_KEY value below.
+
+   The access key is NOT a secret — it's safe to keep in this
+   public file; it only works as an alias to your inbox.
    ============================================================ */
-var YOUR_EMAIL = "cura.concept@gmail.com";
+var WEB3FORMS_KEY = "51d60725-ca13-4a98-a9a8-0aca0abc1f12";
+var YOUR_EMAIL    = "you@youremail.com";
 
 (function(){
   "use strict";
@@ -799,6 +815,17 @@ var YOUR_EMAIL = "cura.concept@gmail.com";
     });
     return lines.join("\n").trim()+"\n";
   }
+
+  /* ordered list of answered {label, value} pairs, for a clean email */
+  function collectFields(){
+    var out=[];
+    form.querySelectorAll("[data-label]").forEach(function(block){
+      var ans=readBlock(block);
+      if(ans!==""){ out.push({label:block.getAttribute("data-label"), value:ans}); }
+    });
+    return out;
+  }
+
   function readBlock(block){
     var checks=block.querySelectorAll("input[type=checkbox]:checked");
     if(checks.length){ return Array.prototype.map.call(checks,function(c){return c.value}).join(", "); }
@@ -836,6 +863,9 @@ var YOUR_EMAIL = "cura.concept@gmail.com";
     if(!validate()){ toast("Please fill in the highlighted required fields."); return; }
     var text=collectSummary();
     summaryBox.textContent=text;
+    sent=false; sendBtn.disabled=false;
+    sendBtn.innerHTML='Send to Cura Concepts <span class="arr">→</span>';
+    sendStatus.className="sendstatus";
     review.classList.add("show");
     review.scrollIntoView({behavior:"smooth",block:"start"});
   });
@@ -845,18 +875,68 @@ var YOUR_EMAIL = "cura.concept@gmail.com";
     form.scrollIntoView({behavior:"smooth",block:"start"});
   });
 
-  /* ---- email ---- */
-  document.getElementById("emailBtn").addEventListener("click",function(){
+  /* ---- send to Web3Forms (real delivery) ---- */
+  var sendBtn=document.getElementById("sendBtn");
+  var sendStatus=document.getElementById("sendStatus");
+  var sent=false;
+  function setStatus(msg,kind){
+    sendStatus.textContent=msg;
+    sendStatus.className="sendstatus show "+(kind||"");
+  }
+  sendBtn.addEventListener("click",function(){
+    if(sent) return;
     var biz=(form.querySelector("[name=bizname]").value||"").trim();
     var subject="SEO Questionnaire"+(biz?(" — "+biz):"");
     var body=summaryBox.textContent;
-    var href="mailto:"+encodeURIComponent(YOUR_EMAIL)+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-    if(body.length>1800){
-      // very long bodies can exceed mailto limits; copy as a fallback
+    var replyto=(form.querySelector("[name=contactemail]").value||"").trim();
+
+    // If no key is configured, fall back to opening the user's mail app.
+    if(!WEB3FORMS_KEY || WEB3FORMS_KEY.indexOf("PASTE-")===0){
       copyText(body);
-      toast("Answers copied — opening your email app. Paste if the message is blank.");
+      setStatus("No delivery key set yet — opening your email app instead (answers copied as a backup).","busy");
+      window.location.href="mailto:"+encodeURIComponent(YOUR_EMAIL)+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      return;
     }
-    window.location.href=href;
+
+    sendBtn.disabled=true;
+    setStatus("Sending…","busy");
+
+    var payload={
+      access_key:WEB3FORMS_KEY,
+      subject:subject,
+      from_name:biz||"SEO Questionnaire"
+    };
+    if(replyto){ payload.email=replyto; payload.replyto=replyto; }
+
+    // Add each answered question as its own labeled line so the
+    // email arrives as a clean, scannable list. Numbered prefix keeps
+    // them in order and avoids any key collisions.
+    var fields=collectFields();
+    fields.forEach(function(f,i){
+      var n=(i+1)<10?("0"+(i+1)):(""+(i+1));
+      payload[n+". "+f.label]=f.value;
+    });
+    // Full plain-text copy at the end, in case you want to paste it elsewhere.
+    payload["— Full text copy —"]=body;
+
+    fetch("https://api.web3forms.com/submit",{
+      method:"POST",
+      headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify(payload)
+    }).then(function(r){return r.json()}).then(function(res){
+      if(res && res.success){
+        sent=true;
+        sendBtn.innerHTML="Sent ✓";
+        setStatus("Your answers were sent successfully. Thank you — we'll be in touch shortly.","ok");
+        try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+      } else {
+        sendBtn.disabled=false;
+        setStatus("Couldn't send automatically. Please use \u201CCopy\u201D or \u201CDownload\u201D and email it to us — sorry about that.","err");
+      }
+    }).catch(function(){
+      sendBtn.disabled=false;
+      setStatus("Network problem sending the form. Please use \u201CCopy\u201D or \u201CDownload\u201D and email it to us instead.","err");
+    });
   });
 
   /* ---- copy ---- */
