@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cura Concepts SEO Discovery Client Questionnaire</title>
+<meta name="description" content="A short questionnaire to understand your SEO goals, your customers, and how you want to grow in search.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7FB;
+  --surface:#FFFFFF;
+  --surface-2:#FBFBFE;
+  --ink:#161A2E;
+  --ink-soft:#565C78;
+  --ink-faint:#8A90A8;
+  --line:#E4E7F1;
+  --line-strong:#D2D7E6;
+  --indigo:#3B37D6;
+  --indigo-deep:#2C29A8;
+  --indigo-tint:#EEEEFB;
+  --serp-title:#1A56DB;
+  --serp-url:#1E7B47;
+  --amber-bg:#FFF7E8;
+  --amber-line:#F2CD7E;
+  --amber-ink:#8A5A00;
+  --ring:rgba(59,55,214,.28);
+  --shadow-sm:0 1px 2px rgba(22,26,46,.05);
+  --shadow:0 14px 40px -22px rgba(22,26,46,.32);
+  --r:14px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Hanken Grotesk",system-ui,sans-serif;
+  font-size:16.5px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:var(--indigo)}
+
+/* ---------- progress bar ---------- */
+.progress{
+  position:fixed;top:0;left:0;right:0;height:4px;
+  background:transparent;z-index:60;
+}
+.progress span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--indigo),#6a67ee);
+  transition:width .15s ease-out;
+}
+
+/* ---------- layout ---------- */
+.shell{max-width:780px;margin:0 auto;padding:0 22px}
+.masthead{padding:64px 0 14px}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--indigo);
+  background:var(--indigo-tint);border:1px solid #DBDBF7;
+  padding:6px 12px;border-radius:100px;margin-bottom:22px;
+}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--indigo);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+h1.title{
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-weight:600;font-size:clamp(2.1rem,5.5vw,3.1rem);
+  line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;
+}
+h1.title em{font-style:normal;color:var(--indigo)}
+.lede{font-size:1.08rem;color:var(--ink-soft);max-width:62ch;margin:0}
+
+/* ---------- intro howto ---------- */
+.howto{
+  margin:30px 0 8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow-sm);
+}
+.howto h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.02rem;margin:0 0 12px;font-weight:600}
+.howto ol{margin:0;padding-left:1.15rem;color:var(--ink-soft);font-size:.96rem}
+.howto ol li{margin:.3rem 0}
+.howto ol li strong{color:var(--ink)}
+.howto .mini{margin-top:14px;font-size:.86rem;color:var(--ink-faint)}
+
+/* ---------- form sections ---------- */
+form{margin:18px 0 0}
+.section{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:30px 30px 32px;margin:18px 0;box-shadow:var(--shadow-sm);
+  scroll-margin-top:24px;
+}
+.section-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
+.snum{
+  flex:none;font-family:"Space Mono",monospace;font-weight:700;font-size:.8rem;
+  color:var(--indigo);background:var(--indigo-tint);border:1px solid #DBDBF7;
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;margin-top:2px;
+}
+.section-head h2{
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+  font-size:1.42rem;line-height:1.15;margin:0;letter-spacing:-.01em;
+}
+.section-head p.sub{margin:5px 0 0;color:var(--ink-soft);font-size:.95rem}
+.section-body{margin-top:22px}
+
+/* ---------- fields ---------- */
+.field{margin:20px 0}
+.field:first-child{margin-top:0}
+.field > label.q,.qlabel{
+  display:block;font-weight:600;font-size:1rem;margin-bottom:3px;color:var(--ink);
+}
+.req{color:var(--indigo);font-weight:700}
+.hint{display:block;font-size:.88rem;color:var(--ink-soft);margin:2px 0 11px;max-width:64ch}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row > .field{flex:1 1 220px;margin:0}
+
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{
+  width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
+  background:var(--surface-2);border:1.5px solid var(--line-strong);
+  border-radius:11px;padding:12px 14px;transition:border-color .15s,box-shadow .15s,background .15s;
+}
+textarea{min-height:104px;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--indigo);background:#fff;box-shadow:0 0 0 4px var(--ring);
+}
+input::placeholder,textarea::placeholder{color:#A7ACC2}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23565C78' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;cursor:pointer}
+
+/* choice chips (radio/checkbox) */
+.choices{display:flex;flex-direction:column;gap:9px}
+.choices.cols{flex-direction:row;flex-wrap:wrap}
+.choices.cols .opt{flex:1 1 190px}
+.opt{
+  position:relative;display:flex;gap:11px;align-items:flex-start;
+  border:1.5px solid var(--line-strong);background:var(--surface-2);
+  border-radius:11px;padding:12px 14px;cursor:pointer;transition:.13s;
+}
+.opt:hover{border-color:#B9BEE0;background:#fff}
+.opt input{position:absolute;opacity:0;width:0;height:0}
+.opt .box{
+  flex:none;width:20px;height:20px;border:2px solid var(--line-strong);
+  background:#fff;margin-top:1px;transition:.13s;display:grid;place-items:center;
+}
+.opt input[type=radio]+.box{border-radius:50%}
+.opt input[type=checkbox]+.box{border-radius:6px}
+.opt .box::after{content:"";opacity:0;transition:.13s}
+.opt input[type=radio]+.box::after{width:9px;height:9px;border-radius:50%;background:#fff}
+.opt input[type=checkbox]+.box::after{width:11px;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.opt input:checked+.box{background:var(--indigo);border-color:var(--indigo)}
+.opt input:checked+.box::after{opacity:1}
+.opt:has(input:checked){border-color:var(--indigo);background:var(--indigo-tint)}
+.opt .ot{font-size:.97rem}
+.opt .ot b{display:block;font-weight:600}
+.opt .ot small{color:var(--ink-soft);font-size:.85rem;line-height:1.4;display:block;margin-top:1px}
+.opt input:focus-visible+.box{box-shadow:0 0 0 4px var(--ring)}
+
+/* priority grid */
+.pgrid{display:flex;flex-direction:column;gap:12px}
+.prow{
+  border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface-2);
+}
+.prow .ptop{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.prow b{font-weight:600;font-size:1rem}
+.prow .pdesc{color:var(--ink-soft);font-size:.88rem;margin:3px 0 11px;max-width:60ch}
+.scale{display:flex;gap:7px;flex-wrap:wrap}
+.scale label{
+  flex:1 1 0;min-width:84px;text-align:center;border:1.5px solid var(--line-strong);
+  border-radius:9px;padding:8px 6px;font-size:.84rem;cursor:pointer;background:#fff;
+  transition:.12s;font-weight:600;color:var(--ink-soft);
+}
+.scale input{position:absolute;opacity:0;width:0;height:0}
+.scale label:hover{border-color:#B9BEE0}
+.scale label:has(input:checked){background:var(--indigo);border-color:var(--indigo);color:#fff}
+.scale label:has(input:focus-visible){box-shadow:0 0 0 4px var(--ring)}
+
+/* ---------- SERP explainer (signature) ---------- */
+.serp{
+  margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;padding:16px 18px 15px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.serp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--indigo),#7a77f0)}
+.serp .serp-tag{
+  font-family:"Space Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:11px;display:flex;align-items:center;gap:7px;
+}
+.serp .serp-tag svg{width:13px;height:13px;color:var(--indigo)}
+.serp .crumb{display:flex;align-items:center;gap:7px;margin-bottom:1px}
+.serp .fav{width:18px;height:18px;border-radius:50%;background:var(--indigo-tint);border:1px solid #DBDBF7;flex:none;display:grid;place-items:center;font-size:.6rem;color:var(--indigo);font-weight:700;font-family:"Space Mono",monospace}
+.serp .url{color:var(--serp-url);font-size:.8rem;font-family:"Space Mono",monospace}
+.serp .st{color:var(--serp-title);font-size:1.18rem;line-height:1.25;margin:1px 0 3px;font-weight:500;letter-spacing:-.01em}
+.serp .sd{color:#3c4043;font-size:.9rem;line-height:1.5;margin:0}
+.serp .sd em{font-style:normal;background:#FFF1A8;padding:0 2px;border-radius:2px}
+.serp .note{margin:11px 0 0;font-size:.86rem;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:10px}
+.serp .note b{color:var(--ink)}
+
+/* explainer callout (amber) */
+.explain{
+  margin:14px 0 4px;background:var(--amber-bg);border:1px solid var(--amber-line);
+  border-radius:12px;padding:14px 16px;font-size:.91rem;color:#5e4a1f;line-height:1.55;
+}
+.explain .et{font-weight:700;color:var(--amber-ink);display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.explain .et svg{width:15px;height:15px}
+.explain p{margin:.35rem 0 0}
+.explain code{font-family:"Space Mono",monospace;font-size:.84em;background:#fff;border:1px solid var(--amber-line);padding:1px 5px;border-radius:5px;color:var(--amber-ink)}
+
+/* ---------- submit / review ---------- */
+.submit-wrap{margin:26px 0 70px;text-align:center}
+.btn{
+  font-family:inherit;font-weight:600;font-size:1rem;border:none;cursor:pointer;
+  border-radius:12px;padding:15px 30px;display:inline-flex;align-items:center;gap:10px;
+  transition:.16s;text-decoration:none;
+}
+.btn-primary{background:var(--indigo);color:#fff;box-shadow:0 10px 24px -10px var(--ring)}
+.btn-primary:hover{background:var(--indigo-deep);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line-strong)}
+.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn .arr{transition:transform .16s}
+.btn:hover .arr{transform:translateX(3px)}
+.savednote{font-size:.84rem;color:var(--ink-faint);margin-top:14px}
+.savednote.show{color:var(--serp-url)}
+
+/* review panel */
+.review{display:none;margin:18px 0 70px}
+.review.show{display:block;animation:rise .4s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.review .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow)}
+.review h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;margin:0 0 6px;font-weight:600}
+.review p.rl{color:var(--ink-soft);margin:0 0 20px;font-size:.97rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.actions .btn{flex:1 1 200px;justify-content:center}
+.summary{
+  background:#0F1222;color:#D7DAEA;border-radius:12px;padding:20px 20px;
+  font-family:"Space Mono",monospace;font-size:.8rem;line-height:1.7;
+  white-space:pre-wrap;word-break:break-word;max-height:360px;overflow:auto;border:1px solid #23263c;
+}
+.summary::-webkit-scrollbar{width:9px}
+.summary::-webkit-scrollbar-thumb{background:#33374f;border-radius:9px}
+.backlink{display:inline-block;margin-top:16px;font-size:.9rem;color:var(--ink-soft);cursor:pointer;background:none;border:none;font-family:inherit}
+.backlink:hover{color:var(--indigo)}
+
+/* error state */
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#D6453D;background:#FFF6F5}
+.errmsg{display:none;color:#C13A33;font-size:.84rem;margin-top:6px;font-weight:600}
+.field.invalid .errmsg{display:block}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:11px;font-size:.92rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer.foot{padding:8px 0 60px;text-align:center;color:var(--ink-faint);font-size:.82rem}
+
+@media (max-width:560px){
+  .section{padding:24px 20px 26px}
+  .masthead{padding:46px 0 8px}
+  .actions .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="progress"><span id="bar"></span></div>
+
+<div class="shell">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <span class="kicker"><span class="dot"></span>Cura Concepts · SEO Discovery Client Questionnaire</span>
+    <h1 class="title">Let's figure out how people should <em>find you.</em></h1>
+    <p class="lede">This questionnaire helps me understand your business, who you're trying to reach, and what you want from search engines like Google. There are no wrong answers — where something is technical, I've added a short explainer so you don't need any SEO background to fill it out.</p>
+
+    <div class="howto">
+      <h2>How this works</h2>
+      <ol>
+        <li><strong>Answer what you can.</strong> Only the few fields marked with a <span class="req">*</span> are required. If you're unsure on anything else, pick "Not sure" or leave it — that's useful information too.</li>
+        <li><strong>Watch for the explainer boxes.</strong> The blue "what this looks like" cards and yellow "in plain terms" notes explain each idea with real examples.</li>
+        <li><strong>Send it back at the end.</strong> When you're done, you'll get a tidy summary you can email to me in one click, copy, or download. Nothing is submitted until you choose to send it.</li>
+      </ol>
+      <p class="mini">Your progress saves automatically in your browser, so you can step away and come back.</p>
+    </div>
+  </header>
+
+  <form id="seoForm" novalidate>
+
+    <!-- ============ 1. ABOUT ============ -->
+    <section class="section" data-section>
+      <div class="section-head">
+        <span class="snum">01</span>
+        <div>
+          <h2>About your business</h2>
+          <p class="sub">The basics, so I know who and what we're optimizing for.</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field" data-label="Business / brand name">
+            <label class="q" for="bizname">Business or brand name <span class="req">*</span></label>
+            <input id="bizname" name="bizname" type="text" placeholder="e.g. Bolour Law, P.C." required>
+            <span class="errmsg">Please add your business name.</span>
+          </div>
+          <div class="field" data-label="Website address">
+            <label class="q" for="website">Website address</label>
+            <input id="website" name="website" type="text" placeholder="e.g. bolourlaw.com (or 'none yet')">
+          </div>
+        </div>
+        <div class="field" data-label="What the business does (one or two sentences)">
+          <label class="q" for="whatdo">In one or two sentences, what does your business do? <span class="req">*</span></label>
+          <span class="hint">Describe it the way you'd explain it to a new neighbor — plain language is perfect.</span>
+          <textarea id="whatdo" name="whatdo" placeholder="e.g. We're a family law firm in Beverly Hills handling divorce, custody, and support cases for clients across Southern California." required></textarea>
+          <span class="errmsg">A sentence or two helps a lot — please add a short description.</span>
+        </div>
+        <div class="row">
+          <div class="field" data-label="Best contact name">
+            <label class="q" for="contactname">Best person to follow up with</label>
+            <input id="contactname" name="contactname" type="text" placeholder="Name">
+          </div>
+          <div class="field" data-label="Contact email">
+            <label class="q" for="contactemail">Their email</label>
+            <input id="contactemail" name="contactemail" type="email" placeholder="name@email.com">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. GOALS ============ -->
+    <section class="section" data-section>
+      <div class="section-head">
+        <span class="snum">02</span>
+        <div>
+          <h2>What does success look like?</h2>
+          <p class="sub">SEO can chase different outcomes. Tell me which ones actually matter to you.</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="explain">
+          <div class="et"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>In plain terms</div>
+          <p>More website <em>visitors</em> and more <em>customers</em> aren't the same thing. A blog post can bring thousands of visitors who never call you, while one well-optimized page can quietly bring a handful of people who all become clients. Knowing which you care about most changes the whole strategy.</p>
+        </div>
+
+        <div class="field" data-label="Primary goals for SEO">
+          <label class="qlabel">What are you hoping SEO will do for you? <span class="req">*</span></label>
+          <span class="hint">Choose everything that applies — then mark the single most important one below.</span>
+          <div class="choices">
+            <label class="opt"><input type="checkbox" name="goals" value="More phone calls / consultations booked"><span class="box"></span><span class="ot"><b>More phone calls or consultations booked</b></span></label>
+            <label class="opt"><input type="checkbox" name="goals" value="More contact-form submissions / leads"><span class="box"></span><span class="ot"><b>More form submissions or leads</b></span></label>
+            <label class="opt"><input type="checkbox" name="goals" value="More online sales / purchases"><span class="box"></span><span class="ot"><b>More online sales or purchases</b></span></label>
+            <label class="opt"><input type="checkbox" name="goals" value="More foot traffic to a physical location"><span class="box"></span><span class="ot"><b>More foot traffic to a physical location</b></span></label>
+            <label class="opt"><input type="checkbox" name="goals" value="Build brand awareness / be seen as an authority"><span class="box"></span><span class="ot"><b>Build awareness / be seen as the authority</b></span></label>
+            <label class="opt"><input type="checkbox" name="goals" value="Rank for our own brand name so we own our search results"><span class="box"></span><span class="ot"><b>Own our own name in search</b><small>So people searching your business find you, not a competitor or directory.</small></span></label>
+            <label class="opt"><input type="checkbox" name="goals" value="Recover from a recent drop in rankings or traffic"><span class="box"></span><span class="ot"><b>Recover from a recent drop in traffic</b></span></label>
+          </div>
+        </div>
+
+        <div class="field" data-label="The single most important goal">
+          <label class="qlabel">If you could only pick one, which matters most?</label>
+          <div class="choices">
+            <label class="opt"><input type="radio" name="topgoal" value="Phone calls / consultations"><span class="box"></span><span class="ot">Phone calls / consultations</span></label>
+            <label class="opt"><input type="radio" name="topgoal" value="Form leads"><span class="box"></span><span class="ot">Form leads</span></label>
+            <label class="opt"><input type="radio" name="topgoal" value="Online sales"><span class="box"></span><span class="ot">Online sales</span></label>
+            <label class="opt"><input type="radio" name="topgoal" value="Foot traffic"><span class="box"></span><span class="ot">Foot traffic</span></label>
+            <label class="opt"><input type="radio" name="topgoal" value="Brand awareness / authority"><span class="box"></span><span class="ot">Brand awareness / authority</span></label>
+          </div>
+        </div>
+
+        <div class="field" data-label="What a great outcome looks like in 6–12 months">
+          <label class="q" for="successstory">Picture a great result a year from now. What's happening?</label>
+          <span class="hint">Real numbers are great if you have them ("5 new consultations a week"), but a feeling is fine too.</span>
+          <textarea id="successstory" name="successstory" placeholder="e.g. We're getting 3–4 quality divorce inquiries a week from Google without paying for ads, and we show up first when someone searches our firm by name."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. AUDIENCE ============ -->
+    <section class="section" data-section>
+      <div class="section-head">
+        <span class="snum">03</span>
+        <div>
+          <h2>Who are you trying to reach?</h2>
+          <p class="sub">The people you most want to find you. This shapes the words we target and the tone we use.</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="explain">
+          <div class="et"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Why this matters</div>
+          <p>SEO works by matching <em>your</em> pages to <em>the words real people type</em>. The clearer the picture of your ideal customer — their situation, what worries them, and how they'd describe their problem — the better I can target the exact searches they're making.</p>
+        </div>
+
+        <div class="field" data-label="Describe your ideal customer">
+          <label class="q" for="persona1">Describe your ideal customer <span class="req">*</span></label>
+          <span class="hint">Think of one real person you'd love more of. Age range, situation, location, and what's prompting them to look for help.</span>
+          <textarea id="persona1" name="persona1" placeholder="e.g. A professional in their 30s–50s in West LA going through a high-asset divorce. They're stressed, want privacy, and need someone experienced who can protect their finances and their kids." required></textarea>
+          <span class="errmsg">Even a rough sketch of one ideal customer helps — please add a few details.</span>
+        </div>
+
+        <div class="field" data-label="A second audience (optional)">
+          <label class="q" for="persona2">Is there a second type of customer worth targeting?</label>
+          <span class="hint">Many businesses serve a couple of distinct groups. Leave blank if there's just one.</span>
+          <textarea id="persona2" name="persona2" placeholder="e.g. People who only want mediation or a flat-fee consultation, not full representation."></textarea>
+        </div>
+
+        <div class="field" data-label="What customers might type into Google">
+          <label class="q" for="theirwords">In their own words, what might they type into Google?</label>
+          <span class="hint">Guesses are perfect. People rarely search the way businesses describe themselves — your customers' phrasing is gold.</span>
+          <textarea id="theirwords" name="theirwords" placeholder="e.g. 'divorce lawyer beverly hills', 'how to file for divorce in california', 'can my spouse take my business in a divorce', 'family law attorney near me'"></textarea>
+        </div>
+
+        <div class="field" data-label="Who you do NOT want">
+          <label class="q" for="notcustomer">Anyone you'd rather <em>not</em> attract?</label>
+          <span class="hint">Filtering out poor-fit inquiries is part of good SEO. Tell me who wastes your time.</span>
+          <textarea id="notcustomer" name="notcustomer" placeholder="e.g. People looking for free legal advice, or cases outside our practice area."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. KEYWORDS ============ -->
+    <section class="section" data-section>
+      <div class="section-head">
+        <span class="snum">04</span>
+        <div>
+          <h2>The searches you want to win</h2>
+          <p class="sub">The actual words and phrases you'd love to show up for.</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="serp">
+          <div class="serp-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>What a search result looks like</div>
+          <div class="crumb"><span class="fav">B</span><span class="url">bolourlaw.com › practice-areas › divorce</span></div>
+          <div class="st">Beverly Hills Divorce Lawyer | Bolour Law, P.C.</div>
+          <p class="sd">Experienced <em>divorce attorney in Beverly Hills</em> handling high-asset dissolution, custody, and support across Southern California. Schedule a confidential consultation.</p>
+          <p class="note"><b>This is the goal of SEO:</b> getting your page to appear like this — high up, for the searches your customers make. The highlighted phrase is the "keyword" that page is built to win.</p>
+        </div>
+
+        <div class="explain">
+          <div class="et"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></svg>Short vs. long search phrases</div>
+          <p><b>Short, broad phrases</b> like <code>divorce lawyer</code> get huge traffic but are very competitive and vague about intent. <b>Longer, specific phrases</b> like <code>high asset divorce attorney beverly hills</code> get fewer searches — but the people searching them are far closer to hiring you. A good plan usually targets a mix of both.</p>
+        </div>
+
+        <div class="field" data-label="Keywords / phrases you want to rank for">
+          <label class="q" for="keywords">Which words or phrases do you most want to rank for? <span class="req">*</span></label>
+          <span class="hint">List as many as come to mind, one per line. Don't worry about getting them "right" — I'll research and refine them.</span>
+          <textarea id="keywords" name="keywords" style="min-height:130px" placeholder="divorce attorney beverly hills&#10;child custody lawyer los angeles&#10;high asset divorce california&#10;domestic violence restraining order attorney&#10;family law mediation beverly hills" required></textarea>
+          <span class="errmsg">Add at least one phrase you'd like to show up for.</span>
+        </div>
+
+        <div class="field" data-label="Products / services to prioritize">
+          <label class="q" for="priorityservices">Which products or services should we prioritize?</label>
+          <span class="hint">If some services are more profitable or more important to grow, name them so we focus there first.</span>
+          <textarea id="priorityservices" name="priorityservices" placeholder="e.g. Most important: high-asset divorce and custody. Less important right now: name changes and prenups."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. GEOGRAPHY ============ -->
+    <section class="section" data-section>
+      <div class="section-head">
+        <span class="snum">05</span>
+        <div>
+          <h2>Where do you want to be found?</h2>
+          <p class="sub">SEO strategy changes a lot depending on whether you're local, regional, or nationwide.</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="field" data-label="Geographic reach">
+          <label class="qlabel">How far does your reach go? <span class="req">*</span></label>
+          <div class="choices">
+            <label class="opt"><input type="radio" name="reach" value="Local — a specific city or neighborhood"><span class="box"></span><span class="ot"><b>Local</b><small>One city or a few nearby towns. Walk-ins, or clients who come to you.</small></span></label>
+            <label class="opt"><input type="radio" name="reach" value="Regional — a county / metro / state"><span class="box"></span><span class="ot"><b>Regional</b><small>A county, metro area, or state.</small></span></label>
+            <label class="opt"><input type="radio" name="reach" value="National — the whole country"><span class="box"></span><span class="ot"><b>National</b><small>You serve customers anywhere in the country.</small></span></label>
+            <label class="opt"><input type="radio" name="reach" value="Online-only / no specific location"><span class="box"></span><span class="ot"><b>Online-only</b><small>Location doesn't really matter to your business.</small></span></label>
+          </div>
+        </div>
+
+        <div class="field" data-label="Specific cities / areas to target">
+          <label class="q" for="areas">Which cities, neighborhoods, or areas should we target?</label>
+          <span class="hint">List the places, in rough priority order, where your best customers are.</span>
+          <textarea id="areas" name="areas" placeholder="e.g. Beverly Hills (primary), West Hollywood, Santa Monica, Brentwood, greater Los Angeles County."></textarea>
+        </div>
+
+        <div class="serp">
+          <div class="serp-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>Local SEO &amp; the "map pack"</div>
+          <div class="crumb"><span class="fav">★</span><span class="url">Google · Maps results · near you</span></div>
+          <div class="st">Family Law Attorneys near Beverly Hills</div>
+          <p class="sd">When someone searches a service plus a place (or <em>"near me"</em>), Google shows a map with the top three nearby businesses, their ratings, and a call button — above the regular results.</p>
+          <p class="note"><b>If you serve a local area,</b> appearing in this map box is often the single highest-value SEO win. It's powered largely by your <b>Google Business Profile</b> and your reviews — which is why I ask about those next.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. COMPETITORS ============ -->
+    <section class="section" data-section>
+      <div class="section-head">
+        <span class="snum">06</span>
+        <div>
+          <h2>Your competition</h2>
+          <p class="sub">Knowing who's already winning these searches tells me what it'll take to outrank them.</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field" data-label="Main competitors">
+          <label class="q" for="competitors">Who are your main competitors? <span class="req">*</span></label>
+          <span class="hint">Names or website addresses — up to 3 or 4. These can be direct rivals or just businesses you notice ranking above you.</span>
+          <textarea id="competitors" name="competitors" placeholder="e.g.&#10;1. somefirm.com&#10;2. anotherfirm.com&#10;3. The big firm that always shows up first on Google"></textarea>
+        </div>
+        <div class="field" data-label="What you admire or want to beat">
+          <label class="q" for="competenvy">Is there anything a competitor does online that you wish you had?</label>
+          <span class="hint">A nicer site, better reviews, a useful blog, ranking #1 for something specific — anything.</span>
+          <textarea id="competenvy" name="competenvy" placeholder="e.g. They have 200+ Google reviews and a big library of articles that always rank above us."></textarea>
+        </div>
+        <div class="field" data-label="What makes you different / better">
+          <label class="q" for="differentiator">What makes you genuinely better or different?</label>
+          <span class="hint">This is what we'll lean on to stand out. Awards, experience, niche focus, pricing, personality — whatever's true.</span>
+          <textarea id="differentiator" name="differentiator" placeholder="e.g. 10+ years exclusively in family law, Super Lawyers Rising Star, and a focus on high-asset cases most local firms can't handle."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. CURRENT SETUP ============ -->
+    <section class="section" data-section>
+      <div class="section-head">
+        <span class="snum">07</span>
+        <div>
+          <h2>What's already in place?</h2>
+          <p class="sub">A quick inventory of the tools and accounts that affect SEO. "Not sure" is a totally normal answer.</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="explain">
+          <div class="et"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg>What these are, briefly</div>
+          <p><b>Google Business Profile</b> — your free listing that powers the map results and reviews. <b>Google Analytics</b> — shows how many people visit your site and what they do. <b>Google Search Console</b> — shows which searches already bring you visitors. If you have these, I can work faster; if not, I'll set them up.</p>
+        </div>
+
+        <div class="field" data-label="Existing accounts / tools">
+          <label class="qlabel">Which of these do you already have?</label>
+          <span class="hint">Check any that apply.</span>
+          <div class="choices cols">
+            <label class="opt"><input type="checkbox" name="haveTools" value="Google Business Profile"><span class="box"></span><span class="ot">Google Business Profile</span></label>
+            <label class="opt"><input type="checkbox" name="haveTools" value="Google Analytics"><span class="box"></span><span class="ot">Google Analytics</span></label>
+            <label class="opt"><input type="checkbox" name="haveTools" value="Google Search Console"><span class="box"></span><span class="ot">Google Search Console</span></label>
+            <label class="opt"><input type="checkbox" name="haveTools" value="A blog / articles section"><span class="box"></span><span class="ot">A blog or articles section</span></label>
+            <label class="opt"><input type="checkbox" name="haveTools" value="Social media accounts"><span class="box"></span><span class="ot">Active social media</span></label>
+            <label class="opt"><input type="checkbox" name="haveTools" value="Email newsletter list"><span class="box"></span><span class="ot">An email list</span></label>
+            <label class="opt"><input type="checkbox" name="haveTools" value="Not sure what we have"><span class="box"></span><span class="ot">Not sure</span></label>
+          </div>
+        </div>
+
+        <div class="field" data-label="Done SEO before?">
+          <label class="qlabel">Have you worked on SEO before?</label>
+          <div class="choices">
+            <label class="opt"><input type="radio" name="pastSeo" value="No, this is our first time"><span class="box"></span><span class="ot">No — this is our first time</span></label>
+            <label class="opt"><input type="radio" name="pastSeo" value="Yes, and it went well"><span class="box"></span><span class="ot">Yes, and it went well</span></label>
+            <label class="opt"><input type="radio" name="pastSeo" value="Yes, but we were disappointed"><span class="box"></span><span class="ot">Yes, but we were disappointed with it</span></label>
+            <label class="opt"><input type="radio" name="pastSeo" value="Not sure / someone else handled it"><span class="box"></span><span class="ot">Not sure — someone else handled it</span></label>
+          </div>
+        </div>
+
+        <div class="field" data-label="Reviews situation">
+          <label class="q" for="reviews">How are your online reviews looking?</label>
+          <span class="hint">Roughly how many Google reviews you have, your star rating, and whether you ask customers for them.</span>
+          <textarea id="reviews" name="reviews" placeholder="e.g. About 12 Google reviews at 4.9 stars. We don't have a system for asking — we'd like one."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. TYPES OF SEO ============ -->
+    <section class="section" data-section>
+      <div class="section-head">
+        <span class="snum">08</span>
+        <div>
+          <h2>Where should we focus the effort?</h2>
+          <p class="sub">"SEO" is really several jobs. Tell me how much each one matters to you — I've explained each one.</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="explain">
+          <div class="et"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6M6 20v-4M18 20v-9M4 4h16"/></svg>How to answer this</div>
+          <p>For each area, just mark how important it feels to you right now. There's no need to understand the technical details — that's my job. Your gut sense of priorities is what I'm after.</p>
+        </div>
+
+        <div class="pgrid">
+          <div class="prow" data-label="Priority — On-page SEO (your content & pages)">
+            <div class="ptop"><b>On-page SEO — your content &amp; pages</b></div>
+            <p class="pdesc">Making sure each page clearly targets the right search, with strong titles, headings, and copy that both Google and customers understand.</p>
+            <div class="scale">
+              <label><input type="radio" name="pri_onpage" value="High">High</label>
+              <label><input type="radio" name="pri_onpage" value="Medium">Medium</label>
+              <label><input type="radio" name="pri_onpage" value="Low">Low</label>
+              <label><input type="radio" name="pri_onpage" value="Not sure">Not sure</label>
+            </div>
+          </div>
+
+          <div class="prow" data-label="Priority — Technical SEO (speed & crawlability)">
+            <div class="ptop"><b>Technical SEO — speed &amp; site health</b></div>
+            <p class="pdesc">The behind-the-scenes stuff: fast loading, mobile-friendliness, and making sure Google can read every page without errors.</p>
+            <div class="scale">
+              <label><input type="radio" name="pri_technical" value="High">High</label>
+              <label><input type="radio" name="pri_technical" value="Medium">Medium</label>
+              <label><input type="radio" name="pri_technical" value="Low">Low</label>
+              <label><input type="radio" name="pri_technical" value="Not sure">Not sure</label>
+            </div>
+          </div>
+
+          <div class="prow" data-label="Priority — Local SEO (map results & Google Business Profile)">
+            <div class="ptop"><b>Local SEO — map results &amp; reviews</b></div>
+            <p class="pdesc">Getting into that local map box and standing out with reviews and an optimized Google Business Profile. Vital for businesses serving a specific area.</p>
+            <div class="scale">
+              <label><input type="radio" name="pri_local" value="High">High</label>
+              <label><input type="radio" name="pri_local" value="Medium">Medium</label>
+              <label><input type="radio" name="pri_local" value="Low">Low</label>
+              <label><input type="radio" name="pri_local" value="Not sure">Not sure</label>
+            </div>
+          </div>
+
+          <div class="prow" data-label="Priority — Content / blogging (answering customer questions)">
+            <div class="ptop"><b>Content &amp; blogging — answering questions</b></div>
+            <p class="pdesc">Publishing helpful articles and guides that answer what your customers are searching, which builds trust and brings in new traffic over time.</p>
+            <div class="scale">
+              <label><input type="radio" name="pri_content" value="High">High</label>
+              <label><input type="radio" name="pri_content" value="Medium">Medium</label>
+              <label><input type="radio" name="pri_content" value="Low">Low</label>
+              <label><input type="radio" name="pri_content" value="Not sure">Not sure</label>
+            </div>
+          </div>
+
+          <div class="prow" data-label="Priority — Off-page / reputation (links & mentions)">
+            <div class="ptop"><b>Off-page &amp; reputation — links &amp; mentions</b></div>
+            <p class="pdesc">Earning links and mentions from other reputable websites. Google treats these like votes of confidence — they're a big factor in how high you rank.</p>
+            <div class="scale">
+              <label><input type="radio" name="pri_offpage" value="High">High</label>
+              <label><input type="radio" name="pri_offpage" value="Medium">Medium</label>
+              <label><input type="radio" name="pri_offpage" value="Low">Low</label>
+              <label><input type="radio" name="pri_offpage" value="Not sure">Not sure</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" data-label="Willingness to publish new content">
+          <label class="qlabel" style="margin-top:6px">Are you open to adding new pages or articles to the site?</label>
+          <span class="hint">A lot of SEO growth comes from new content. Knowing your appetite for this helps me set a realistic plan.</span>
+          <div class="choices">
+            <label class="opt"><input type="radio" name="contentWilling" value="Yes — and we can help write / provide info"><span class="box"></span><span class="ot">Yes — and we can help write or provide the raw info</span></label>
+            <label class="opt"><input type="radio" name="contentWilling" value="Yes — but we'd need it written for us"><span class="box"></span><span class="ot">Yes — but we'd need it written for us</span></label>
+            <label class="opt"><input type="radio" name="contentWilling" value="Maybe — depends on effort and cost"><span class="box"></span><span class="ot">Maybe — depends on the effort and cost</span></label>
+            <label class="opt"><input type="radio" name="contentWilling" value="Prefer to focus on existing pages for now"><span class="box"></span><span class="ot">Prefer to focus on existing pages for now</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. ANYTHING ELSE ============ -->
+    <section class="section" data-section>
+      <div class="section-head">
+        <span class="snum">09</span>
+        <div>
+          <h2>Anything else?</h2>
+          <p class="sub">The open mic. Anything I didn't ask that I should know.</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field" data-label="Anything else to share">
+          <label class="q" for="anything">Questions, concerns, context, or wishes</label>
+          <textarea id="anything" name="anything" style="min-height:120px" placeholder="e.g. We had a bad experience with a previous SEO agency, so transparency matters to us. Also, we're rebranding in the fall — does that affect timing?"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT ============ -->
+    <div class="submit-wrap">
+      <button type="submit" class="btn btn-primary">Review &amp; prepare my answers <span class="arr">→</span></button>
+      <p class="savednote" id="savedNote">Your answers save automatically as you go.</p>
+    </div>
+  </form>
+
+  <!-- ============ REVIEW PANEL ============ -->
+  <div class="review" id="review">
+    <div class="panel">
+      <h2>Almost done — here are your answers</h2>
+      <p class="rl">Send them to me using any option below. Nothing leaves this page until you choose one.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="emailBtn">Email these to me <span class="arr">→</span></button>
+        <button class="btn btn-ghost" id="copyBtn">Copy to clipboard</button>
+        <button class="btn btn-ghost" id="downloadBtn">Download as file</button>
+      </div>
+      <div class="summary" id="summaryBox"></div>
+      <button class="backlink" id="backBtn">← Go back and edit my answers</button>
+    </div>
+  </div>
+
+  <footer class="foot">This questionnaire is private to you. Your progress is stored only in your own browser until you send it.</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIG — change this one line to your own email address.
+   This is where "Email these to me" will send the answers.
+   ============================================================ */
+var YOUR_EMAIL = "cura.concept@gmail.com";
+
+(function(){
+  "use strict";
+  var form = document.getElementById("seoForm");
+  var STORE_KEY = "seo_questionnaire_v1";
+
+  /* ---- safe storage helpers (never throw) ---- */
+  function save(){
+    try{
+      var data = {};
+      form.querySelectorAll("input,select,textarea").forEach(function(el){
+        if(!el.name) return;
+        if(el.type==="checkbox"||el.type==="radio"){
+          if(el.checked){ (data[el.name]=data[el.name]||[]).push(el.value); }
+        } else { data[el.name]=el.value; }
+      });
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+      flashSaved();
+    }catch(e){ /* storage unavailable — fine, form still works */ }
+  }
+  function restore(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      form.querySelectorAll("input,select,textarea").forEach(function(el){
+        if(!el.name || !(el.name in data)) return;
+        if(el.type==="checkbox"||el.type==="radio"){
+          el.checked = data[el.name].indexOf(el.value)>-1;
+        } else { el.value = data[el.name]; }
+      });
+    }catch(e){}
+  }
+
+  var savedTimer;
+  function flashSaved(){
+    var n=document.getElementById("savedNote");
+    n.textContent="Saved ✓"; n.classList.add("show");
+    clearTimeout(savedTimer);
+    savedTimer=setTimeout(function(){ n.textContent="Your answers save automatically as you go."; n.classList.remove("show"); },1400);
+  }
+
+  restore();
+  form.addEventListener("input", debounce(save,400));
+  form.addEventListener("change", save);
+
+  function debounce(fn,ms){var t;return function(){clearTimeout(t);var a=arguments,c=this;t=setTimeout(function(){fn.apply(c,a)},ms)}}
+
+  /* ---- progress bar ---- */
+  var bar=document.getElementById("bar");
+  function updateBar(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop/max)*100:0;
+    bar.style.width=Math.min(100,Math.max(0,pct))+"%";
+  }
+  window.addEventListener("scroll",updateBar,{passive:true});
+  window.addEventListener("resize",updateBar);
+  updateBar();
+
+  /* ---- build a clean text summary by walking labeled blocks ---- */
+  function collectSummary(){
+    var lines=[];
+    var biz=(form.querySelector("[name=bizname]").value||"a client").trim();
+    lines.push("SEO QUESTIONNAIRE — RESPONSES");
+    lines.push("Business: "+(biz||"(not given)"));
+    lines.push("Submitted: "+new Date().toLocaleString());
+    lines.push("".padEnd(48,"="));
+    lines.push("");
+
+    var sections=form.querySelectorAll("[data-section]");
+    sections.forEach(function(sec){
+      var head=sec.querySelector(".section-head h2").textContent.trim();
+      var blockLines=[];
+      sec.querySelectorAll("[data-label]").forEach(function(block){
+        var label=block.getAttribute("data-label");
+        var ans=readBlock(block);
+        if(ans!==""){ blockLines.push("• "+label+":\n    "+ans.replace(/\n/g,"\n    ")); }
+      });
+      if(blockLines.length){
+        lines.push("## "+head.toUpperCase());
+        lines.push("");
+        lines.push(blockLines.join("\n\n"));
+        lines.push("");
+      }
+    });
+    return lines.join("\n").trim()+"\n";
+  }
+  function readBlock(block){
+    var checks=block.querySelectorAll("input[type=checkbox]:checked");
+    if(checks.length){ return Array.prototype.map.call(checks,function(c){return c.value}).join(", "); }
+    var radio=block.querySelector("input[type=radio]:checked");
+    if(radio){ return radio.value; }
+    var radios=block.querySelectorAll("input[type=radio]");
+    var ta=block.querySelector("textarea,input[type=text],input[type=email],input[type=tel],input[type=url],select");
+    if(ta){ return (ta.value||"").trim(); }
+    if(radios.length){ return ""; }
+    return "";
+  }
+
+  /* ---- validation of required fields ---- */
+  function validate(){
+    var ok=true, first=null;
+    form.querySelectorAll(".field").forEach(function(f){ f.classList.remove("invalid"); });
+    form.querySelectorAll("[required]").forEach(function(el){
+      var empty = !el.value || !el.value.trim();
+      if(empty){
+        var field=el.closest(".field");
+        if(field){ field.classList.add("invalid"); }
+        if(!first) first=field||el;
+        ok=false;
+      }
+    });
+    if(!ok && first){ first.scrollIntoView({behavior:"smooth",block:"center"}); }
+    return ok;
+  }
+
+  /* ---- submit -> review ---- */
+  var review=document.getElementById("review");
+  var summaryBox=document.getElementById("summaryBox");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!validate()){ toast("Please fill in the highlighted required fields."); return; }
+    var text=collectSummary();
+    summaryBox.textContent=text;
+    review.classList.add("show");
+    review.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  document.getElementById("backBtn").addEventListener("click",function(){
+    review.classList.remove("show");
+    form.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  /* ---- email ---- */
+  document.getElementById("emailBtn").addEventListener("click",function(){
+    var biz=(form.querySelector("[name=bizname]").value||"").trim();
+    var subject="SEO Questionnaire"+(biz?(" — "+biz):"");
+    var body=summaryBox.textContent;
+    var href="mailto:"+encodeURIComponent(YOUR_EMAIL)+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    if(body.length>1800){
+      // very long bodies can exceed mailto limits; copy as a fallback
+      copyText(body);
+      toast("Answers copied — opening your email app. Paste if the message is blank.");
+    }
+    window.location.href=href;
+  });
+
+  /* ---- copy ---- */
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    copyText(summaryBox.textContent);
+  });
+  function copyText(t){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){toast("Copied to clipboard ✓")},function(){fallbackCopy(t)});
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t){
+    var ta=document.createElement("textarea");
+    ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Copied to clipboard ✓"); }
+    catch(e){ toast("Couldn't copy automatically — select the text manually."); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---- download ---- */
+  document.getElementById("downloadBtn").addEventListener("click",function(){
+    var biz=(form.querySelector("[name=bizname]").value||"client").trim().replace(/[^a-z0-9]+/gi,"-").toLowerCase();
+    var blob=new Blob([summaryBox.textContent],{type:"text/plain"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download="seo-questionnaire-"+(biz||"client")+".txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},500);
+    toast("Downloaded ✓");
+  });
+
+  /* ---- toast ---- */
+  var toastEl=document.getElementById("toast"), toastT;
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add("show");
+    clearTimeout(toastT); toastT=setTimeout(function(){toastEl.classList.remove("show")},2600);
+  }
+})();
+</script>
+</body>
+</html>
